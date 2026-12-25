@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100dvh;
+  overflow-y: hidden;
+}
+
+#noti {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+#gift {
+  width: min(600px, 100%);
+  aspect-ratio: 8 / 5;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 3s ease-in-out;
+}
+
+.front,
+.back {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 20px 20px rgba(0, 0, 0, 0.3);
+}
+
+.front {
+  background: url("card.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(10px);
+}
+
+.back {
+  background: url("card1.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(-10px);
+  transform: rotateY(-180deg);
+}
+
+#scratch {
+  height: 45px;
+  width: 156px;
+  position: absolute;
+  background: url(scratch.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  bottom: 10px;
+  right: 10px;
+}
+
+#scratch::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+  background: url(scratch1.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#scratch.active::after {
+  opacity: 1;
+}
+
+#gift.active {
+  transform: rotateY(-180deg);
+}
+
+@media (max-width: 600px) {
+  #scratch {
+    width: 26%;
+    height: auto;
+    aspect-ratio: 156 / 45;
+    bottom: 2%;
+    right: 2%;
+  }
+}
+
+@media (max-height: 450px) {
+  #gift {
+    width: min(600px, 85vw, 120vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gift {
+    transition-duration: 0.01ms;
+  }
+
+  #scratch::after {
+    transition-duration: 0.01ms;
+  }
+}
